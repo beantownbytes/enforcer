@@ -2,7 +2,7 @@
 	"name": "enforcer-monorepo",
 	"private": true,
 	"type": "module",
-	"description": "Deterministic tool-call deny floor with tool-substitution redirects (packages/enforcer), plus the standalone pi extension that consumes it (packages/pi).",
+	"description": "Deterministic tool-call deny floor with tool-substitution redirects (packages/enforcer), plus the standalone pi extension (packages/pi) and dsh plugin (packages/dsh) that consume it.",
 	"workspaces": [
 		"packages/*"
 	],

@@ -8,10 +8,11 @@ to use instead (`sed` -> `slice`/`rg`/edit, `awk` in-program writes -> write/edi
 tcsh or PowerShell, whose syntax the floor does not read). User regex redirects can be added;
 built-ins can only be added to, never removed.
 
-The same floor is enforced in both harnesses: claude via a `PreToolUse` hook, pi via the
-standalone `@enforcer/pi-enforcer` extension (`packages/pi`), which consumes
-`@enforcer/core`. Only the deterministic floor lives here -- an LLM judge, caches, and
-journals are out of scope for this package.
+The same floor is enforced in every harness: claude via a `PreToolUse` hook, pi via the
+standalone `@enforcer/pi-enforcer` extension (`packages/pi`), and dsh (DeepSeek Harness) via the
+`@enforcer/dsh-enforcer` plugin (`packages/dsh`), both of which consume `@enforcer/core`. Only the
+deterministic floor lives here -- an LLM judge, caches, and journals are out of scope for this
+package.
 
 ## Layout
 
@@ -21,15 +22,21 @@ Bun-workspace monorepo:
   compiled binary.
 - `packages/pi` -- `@enforcer/pi-enforcer`: a standalone pi extension that applies the floor
   to agent tool calls (no LLM judge, no approval prompts). See `docs/pi-extension.md`.
+- `packages/dsh` -- `@enforcer/dsh-enforcer`: a dsh (DeepSeek Harness) plugin that applies the
+  floor to every tool call, denied from the `tools/pre-execute` waterfall and from a tool-guard
+  backstop (no LLM judge, no approval prompts). See `docs/dsh-plugin.md`.
 
 ## Build and test
 
 ```
 make bootstrap   # bun install --frozen-lockfile
 make check       # fmt-check + typecheck + lint + test
-make build       # dist/enforcer (bun single-file executable)
+make build       # dist/enforcer (bun single-file executable) + packages/dsh/dist/index.js
 make install     # dist/enforcer -> ~/.local/bin/enforcer
 ```
+
+`make check` excludes `packages/dsh/integration`: it boots the pinned dsh binary, which needs a
+node matching dsh's `engines.node`. Run it with `make dsh-integration`.
 
 ## CLI
 
@@ -61,6 +68,8 @@ These are appended to the built-in floor. See `rules.example.jsonc`.
 
 - claude: `docs/claude-hook.md` -- the `PreToolUse` hook block for `settings.json`.
 - pi: `packages/pi` is a standalone pi extension; see `docs/pi-extension.md`.
+- dsh: `packages/dsh` is a dsh plugin bundle, loaded by an absolute-path patch row; see
+  `docs/dsh-plugin.md`.
 
 ## Limits
 
