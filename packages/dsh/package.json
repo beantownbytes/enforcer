@@ -1,0 +1,40 @@
+{
+	"name": "@enforcer/dsh-enforcer",
+	"version": "0.1.0",
+	"description": "dsh (DeepSeek Harness) plugin that applies enforcer's deterministic hard-deny floor to every tool call (no LLM judge, no approval prompts). Denies from the tools/pre-execute waterfall and from a monotonic ctx.tools.guard backstop. Consumes @enforcer/core.",
+	"type": "module",
+	"license": "MIT",
+	"keywords": [
+		"dsh-plugin",
+		"deepseek-harness",
+		"permissions",
+		"hard-deny"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/beantownbytes/enforcer.git"
+	},
+	"main": "./dist/index.js",
+	"exports": {
+		".": "./dist/index.js"
+	},
+	"files": [
+		"dist"
+	],
+	"engines": {
+		"dsh": "0.2.3-alpha.2"
+	},
+	"scripts": {
+		"typecheck": "tsc -p tsconfig.json --noEmit",
+		"lint": "biome check .",
+		"test": "bun test",
+		"build": "bun build src/index.ts --target=node --outdir dist && ! grep -lE '@(enforcer|deepseek-ai)/' dist/*.js"
+	},
+	"dependencies": {
+		"@enforcer/core": "workspace:*"
+	},
+	"devDependencies": {
+		"@deepseek-ai/cordis": "4.2.0-alpha.1",
+		"@deepseek-ai/dsh-tools": "0.2.3-alpha.2"
+	}
+}

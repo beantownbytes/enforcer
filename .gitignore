@@ -3,3 +3,6 @@ dist
 *.log
 *.bun-build
 package-lock.json
+# The dsh integration harness pins its dsh install with a committed lockfile.
+!packages/dsh/integration/package-lock.json
+.cache/
