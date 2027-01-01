@@ -8,10 +8,11 @@ to use instead (`sed` -> `slice`/`rg`/edit, `awk` in-program writes -> write/edi
 tcsh or PowerShell, whose syntax the floor does not read). User regex redirects can be added;
 built-ins can only be added to, never removed.
 
-The same floor is enforced in both harnesses: claude via a `PreToolUse` hook, pi via the
-standalone `@enforcer/pi-enforcer` extension (`packages/pi`), which consumes
-`@enforcer/core`. Only the deterministic floor lives here -- an LLM judge, caches, and
-journals are out of scope for this package.
+The same floor is enforced in claude via a `PreToolUse` hook, pi via the standalone
+`@enforcer/pi-enforcer` extension (`packages/pi`), and OpenCode V2 via
+`@enforcer/opencode-enforcer` (`packages/opencode`). All adapters consume `@enforcer/core`.
+Only the deterministic floor lives here -- an LLM judge, caches, and journals are out of scope
+for this package.
 
 ## Layout
 
@@ -21,6 +22,8 @@ Bun-workspace monorepo:
   compiled binary.
 - `packages/pi` -- `@enforcer/pi-enforcer`: a standalone pi extension that applies the floor
   to agent tool calls (no LLM judge, no approval prompts). See `docs/pi-extension.md`.
+- `packages/opencode` -- `@enforcer/opencode-enforcer`: an OpenCode V2 plugin with a
+  relocatable bundle. See `docs/opencode-plugin.md`.
 
 ## Build and test
 
@@ -28,6 +31,7 @@ Bun-workspace monorepo:
 make bootstrap   # bun install --frozen-lockfile
 make check       # fmt-check + typecheck + lint + test
 make build       # dist/enforcer (bun single-file executable)
+make opencode-build # packages/opencode/dist/index.js (relocatable OpenCode plugin)
 make install     # dist/enforcer -> ~/.local/bin/enforcer
 ```
 
@@ -61,6 +65,7 @@ These are appended to the built-in floor. See `rules.example.jsonc`.
 
 - claude: `docs/claude-hook.md` -- the `PreToolUse` hook block for `settings.json`.
 - pi: `packages/pi` is a standalone pi extension; see `docs/pi-extension.md`.
+- OpenCode V2: build and configure `packages/opencode/dist`; see `docs/opencode-plugin.md`.
 
 ## Limits
 

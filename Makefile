@@ -1,8 +1,8 @@
 # Monorepo Makefile for the enforcer workspace.
-# packages/enforcer ships a compiled binary; packages/pi is the standalone pi
-# extension. Run `make help` for targets.
+# packages/enforcer ships a compiled binary; packages/pi and packages/opencode
+# are standalone host adapters. Run `make help` for targets.
 
-.PHONY: help bootstrap test fmt fmt-check lint typecheck check build build-linux-amd64 install uninstall clean version-check release-info
+.PHONY: help bootstrap test fmt fmt-check lint typecheck check build opencode-build build-linux-amd64 install uninstall clean version-check release-info
 
 .DEFAULT_GOAL := help
 
@@ -10,6 +10,7 @@ PREFIX ?= $(HOME)/.local
 BINDIR ?= $(PREFIX)/bin
 ENFORCER := packages/enforcer
 PI := packages/pi
+OPENCODE := packages/opencode
 
 # VERSION is the file the release pipeline owns; the binary reports the package
 # manifest, because a compiled executable cannot go looking for a repo file. The
@@ -30,6 +31,7 @@ bootstrap: ## Install toolchain deps (bun packages), pinned to bun.lock. Idempot
 typecheck: ## Type-check every workspace package.
 	cd $(ENFORCER) && bun x tsc -p tsconfig.json --noEmit
 	cd $(PI) && bun x tsc -p tsconfig.json --noEmit
+	cd $(OPENCODE) && bun x tsc -p tsconfig.json --noEmit
 
 fmt: ## Auto-format sources with biome.
 	bun x @biomejs/biome check --write .
@@ -44,6 +46,9 @@ test: ## Run the bun test suite.
 	bun test
 
 check: fmt-check typecheck lint test ## fmt-check + typecheck + lint + test. Pre-push gate.
+
+opencode-build: ## Build the relocatable OpenCode V2 plugin bundle.
+	cd $(OPENCODE) && bun build index.ts --outfile dist/index.js --target=bun
 
 build: version-check ## Compile the enforcer binary to dist/enforcer (bun single-file executable).
 	mkdir -p dist

@@ -1,0 +1,33 @@
+{
+	"name": "@enforcer/opencode-enforcer",
+	"version": "0.1.0",
+	"description": "OpenCode V2 plugin that applies enforcer's deterministic hard-deny floor before tool dispatch.",
+	"type": "module",
+	"license": "MIT",
+	"main": "./dist/index.js",
+	"exports": {
+		".": "./dist/index.js"
+	},
+	"files": [
+		"dist"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/beantownbytes/enforcer.git"
+	},
+	"keywords": [
+		"opencode",
+		"plugin",
+		"permissions",
+		"hard-deny"
+	],
+	"scripts": {
+		"build": "bun build index.ts --outfile dist/index.js --target=bun",
+		"typecheck": "tsc -p tsconfig.json --noEmit",
+		"lint": "biome check .",
+		"test": "bun test"
+	},
+	"dependencies": {
+		"@enforcer/core": "workspace:*"
+	}
+}
