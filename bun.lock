@@ -27,6 +27,13 @@
         "@earendil-works/pi-coding-agent": "0.85.1",
       },
     },
+    "packages/opencode": {
+      "name": "@enforcer/opencode-enforcer",
+      "version": "0.1.0",
+      "dependencies": {
+        "@enforcer/core": "workspace:*",
+      },
+    },
   },
   "packages": {
     "@anthropic-ai/sdk": ["@anthropic-ai/sdk@0.123.0", "", { "dependencies": { "json-schema-to-ts": "^3.1.1", "standardwebhooks": "^1.0.0" }, "peerDependencies": { "zod": "^3.25.0 || ^4.0.0" }, "optionalPeers": ["zod"], "bin": { "anthropic-ai-sdk": "bin/cli" } }, "sha512-Y9oX9mPNGZClHQOFqrWRk43Srcu/UHuPq3rfxxOq7JgW0gi+lJA2MAOK4Ul3k/+AUrwRWFJvd0tK3oC0Pw25dw=="],
@@ -114,6 +121,8 @@
     "@enforcer/core": ["@enforcer/core@workspace:packages/enforcer"],
 
     "@enforcer/pi-enforcer": ["@enforcer/pi-enforcer@workspace:packages/pi"],
+
+    "@enforcer/opencode-enforcer": ["@enforcer/opencode-enforcer@workspace:packages/opencode"],
 
     "@esbuild/aix-ppc64": ["@esbuild/aix-ppc64@0.28.1", "", { "os": "aix", "cpu": "ppc64" }, "sha512-Svl7tq8k/08+p6CXPpRjQ1fKX+1odH/BQbb48fV6fj3CWHhsoIOoY87w1oHXm0qEpkIK3ZfVgp0hed3XBXzXMQ=="],
 
